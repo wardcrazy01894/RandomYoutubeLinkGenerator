@@ -1,20 +1,20 @@
 {
   "version": 1,
   "shardSize": 1000,
-  "total": 21948,
-  "servable": 21948,
-  "generatedAt": "2026-11-25T18:38:25.637Z",
+  "total": 22730,
+  "servable": 22730,
+  "generatedAt": "2026-11-29T16:55:45.573Z",
   "health": {
     "freshPlanned": 63,
-    "freshAttempted": 42,
-    "reharvestAttempted": 18,
+    "freshAttempted": 41,
+    "reharvestAttempted": 17,
     "truncated": false,
-    "yieldAll": 3.683333333333333,
-    "found": 221,
-    "foundFresh": 213,
-    "appendedFresh": 210,
-    "appended": 216,
-    "heldBackFresh": 5,
+    "yieldAll": 3.3620689655172415,
+    "found": 195,
+    "foundFresh": 188,
+    "appendedFresh": 181,
+    "appended": 187,
+    "heldBackFresh": 8,
     "nonPublic": 0,
     "inDroppedBuckets": 0,
     "gone": 0,
@@ -23,32 +23,33 @@
     "controlsLost": null,
     "conclusive": null,
     "status": "ok",
-    "lastRunUtc": "2026-11-25T18:38:25.637Z",
-    "buckets": 60,
-    "yield": 5.071428571428571,
+    "lastRunUtc": "2026-11-29T16:55:45.573Z",
+    "buckets": 58,
+    "yield": 4.585365853658536,
     "canaryMisses": 0,
-    "baselineYield": 4.859323922785597
+    "baselineYield": 4.728106794959234
   },
   "stats": {
     "prefixLength": 5,
     "prefixSpace": 39357381,
-    "bucketsEverDrawn": 5745,
-    "embeddablePct": 100,
-    "ageRestrictedPct": 0.9,
+    "bucketsEverDrawn": 5986,
+    "embeddablePct": 99.5,
+    "ageRestrictedPct": 0,
     "minUploadAgeDays": 30,
     "lastSweep": {
-      "at": "2026-11-25T18:40:43.666Z",
-      "checked": 21640,
-      "removed": 5,
+      "at": "2026-11-29T16:58:03.118Z",
+      "checked": 22394,
+      "removed": 4,
       "byReason": {
-        "gone": 5
+        "gone": 3,
+        "not-public": 1
       },
       "refused": false,
       "truncatedBatches": 0,
       "refusedBatches": 0
     },
-    "tombstoned": 313,
+    "tombstoned": 340,
     "sweepCursor": 0,
-    "sweepsCompleted": 97
+    "sweepsCompleted": 101
   }
 }
