@@ -334,6 +334,9 @@ failed job:
 gh run rerun <run-id> --repo wardcrazy01894/RandomYoutubeLinkGenerator --failed
 ```
 
+`--failed` re-runs only `deploy` and reuses the artifact `build` uploaded, which is kept
+for one day. After that, drop `--failed` so the whole run rebuilds.
+
 A failed deploy leaves the previous deployment live; the site is stale, not down.
 
 ## First-time setup (one-off, needs admin)

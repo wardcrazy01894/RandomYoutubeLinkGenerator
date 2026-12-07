@@ -16,10 +16,11 @@ concurrency:
 
 # Build and deploy are SEPARATE jobs on purpose. As one job, `deploy-pages` asked the
 # artifact service for "github-pages" about 0.3s after `upload-pages-artifact` finalized
-# it, and that listing is not read-after-write consistent: three deploys (2026-11-26, and
-# two on 2026-12-07) failed with "Found 0 artifact(s)" although the upload had succeeded
-# and returned an artifact id. The lookup is `deploy-pages`' own internal call, so it
-# cannot be polled from a step; the fix is distance (a job boundary) plus one retry.
+# it, and that listing evidently lags the upload: three deploys (2026-11-26, and two on
+# 2026-12-07) failed with "Found 0 artifact(s)" although the upload had succeeded and
+# returned an artifact id. That cause is read off the logs, not documented by GitHub. The
+# lookup is `deploy-pages`' own internal call, so it cannot be polled from a step; what
+# this does instead is add distance (a job boundary) and one retry.
 jobs:
   build:
     runs-on: ubuntu-latest
