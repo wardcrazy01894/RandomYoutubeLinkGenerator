@@ -316,6 +316,29 @@ is alive now. Harvests landing on `pool` do not move it until promoted. Promote 
 If there is nothing on `pool` to promote, the harvester has stopped: see the two sections
 above.
 
+## A deploy run failed
+
+`deploy.yml` calls `deploy-pages.yml`, which has two jobs: `build` (install, the deploy
+gate, Vite build, upload the Pages artifact) and `deploy` (publish that artifact). A red
+`build` is a real failure in the tree: read the step. A red `deploy` means GitHub Pages
+refused or could not find the artifact twice in a row, 30 seconds apart.
+
+The two jobs and the retry exist because of one specific failure: "No artifacts named
+"github-pages" were found for this workflow run", logged right after a successful upload.
+The artifact listing lags the upload by a moment, and when build and deploy were one job
+the lookup came about 0.3s after the upload (runs 45858830590, 47869244956, 47869530530).
+If it shows up again despite the retry, nothing is wrong with the commit — re-run the
+failed job:
+
+```bash
+gh run rerun <run-id> --repo wardcrazy01894/RandomYoutubeLinkGenerator --failed
+```
+
+`--failed` re-runs only `deploy` and reuses the artifact `build` uploaded, which is kept
+for one day. After that, drop `--failed` so the whole run rebuilds.
+
+A failed deploy leaves the previous deployment live; the site is stale, not down.
+
 ## First-time setup (one-off, needs admin)
 
 GitHub Pages must be enabled by a human before the first deploy — `GITHUB_TOKEN` is not
