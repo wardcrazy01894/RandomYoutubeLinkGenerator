@@ -1,0 +1,105 @@
+<!doctype html>
+<!--
+  Source for public/og-image.png (1200×630 social share card).
+  Regenerate with:  npm run og-image   (headless Chrome screenshot; README
+  §Commands). Fonts are the system stack so the render needs no webfont
+  download. The die is drawn here as plain shapes: no emoji glyph and no
+  YouTube logo or play-button mark, so nobody else's artwork is in the PNG.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+          Arial, sans-serif;
+        color: #f4f4f8;
+      }
+      body {
+        background:
+          radial-gradient(
+            ellipse at 85% 15%,
+            rgba(224, 36, 36, 0.28),
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse at 10% 95%,
+            rgba(88, 86, 214, 0.26),
+            transparent 50%
+          ),
+          linear-gradient(135deg, #08080b 0%, #101018 60%, #181824 100%);
+        display: flex;
+        align-items: center;
+        gap: 64px;
+        padding: 0 80px;
+        box-sizing: border-box;
+      }
+      .mark {
+        width: 270px;
+        height: 270px;
+        flex: none;
+      }
+      .mark svg {
+        width: 270px;
+        height: 270px;
+        display: block;
+      }
+      h1 {
+        margin: 0 0 18px;
+        font-size: 92px;
+        line-height: 1;
+        font-weight: 800;
+        letter-spacing: -2px;
+      }
+      h1 .grad {
+        color: #fb5334;
+      }
+      .sub {
+        font-size: 36px;
+        line-height: 1.25;
+        margin: 0 0 30px;
+        opacity: 0.92;
+        max-width: 720px;
+      }
+      .tag {
+        font-size: 25px;
+        font-weight: 700;
+        color: #fb5334;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mark">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <rect
+          x="6"
+          y="6"
+          width="52"
+          height="52"
+          rx="12"
+          fill="#f4f4f8"
+          transform="rotate(-8 32 32)"
+        />
+        <g fill="#db2323" transform="rotate(-8 32 32)">
+          <circle cx="19" cy="19" r="4.6" />
+          <circle cx="45" cy="19" r="4.6" />
+          <circle cx="32" cy="32" r="4.6" />
+          <circle cx="19" cy="45" r="4.6" />
+          <circle cx="45" cy="45" r="4.6" />
+        </g>
+      </svg>
+    </div>
+    <div>
+      <h1>Random <span class="grad">YouTube</span></h1>
+      <p class="sub">One button. One uniformly random video.</p>
+      <p class="tag">Not a curated list · not a recommendation</p>
+    </div>
+  </body>
+</html>
