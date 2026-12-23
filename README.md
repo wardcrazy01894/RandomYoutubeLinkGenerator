@@ -63,17 +63,18 @@ Create one at [console.cloud.google.com](https://console.cloud.google.com), enab
 
 ## Commands
 
-| Command                                       | What it does                           |
-| --------------------------------------------- | -------------------------------------- |
-| `npm run dev`                                 | Local dev server                       |
-| `npm run build`                               | Production build                       |
-| `npm test`                                    | Unit tests                             |
-| `npm run typecheck` / `lint` / `format:check` | The CI gates                           |
-| `npm run harvest`                             | Sample new buckets into the pool       |
-| `npm run revalidate`                          | Sweep the pool for dead/removed videos |
-| `npm run pool-stats`                          | Print the measured randomness numbers  |
-| `node scripts/verify-mechanism.mjs`           | Check the dash-token trick still works |
-| `node scripts/check-pool.mjs`                 | Pool structural invariants             |
+| Command                                       | What it does                                                                                                                                                                                |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                                 | Local dev server                                                                                                                                                                            |
+| `npm run build`                               | Production build                                                                                                                                                                            |
+| `npm test`                                    | Unit tests                                                                                                                                                                                  |
+| `npm run typecheck` / `lint` / `format:check` | The CI gates                                                                                                                                                                                |
+| `npm run harvest`                             | Sample new buckets into the pool                                                                                                                                                            |
+| `npm run revalidate`                          | Sweep the pool for dead/removed videos                                                                                                                                                      |
+| `npm run pool-stats`                          | Print the measured randomness numbers                                                                                                                                                       |
+| `npm run og-image`                            | Re-render the link-preview card, `public/og-image.png`, from `scripts/og-image/index.html` (headless Chrome). X shows no card without it; `tests/social-card.test.mjs` pins it and its tags |
+| `node scripts/verify-mechanism.mjs`           | Check the dash-token trick still works                                                                                                                                                      |
+| `node scripts/check-pool.mjs`                 | Pool structural invariants                                                                                                                                                                  |
 
 ## Layout
 

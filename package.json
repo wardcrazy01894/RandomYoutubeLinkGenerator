@@ -18,7 +18,8 @@
     "format:check": "prettier --check .",
     "harvest": "node scripts/harvest.mjs",
     "revalidate": "node scripts/revalidate.mjs",
-    "pool-stats": "node scripts/pool-stats.mjs"
+    "pool-stats": "node scripts/pool-stats.mjs",
+    "og-image": "node scripts/og-image.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
