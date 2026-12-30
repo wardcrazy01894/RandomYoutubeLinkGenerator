@@ -5,7 +5,13 @@ import { defineConfig } from 'eslint/config'
 
 // defineConfig rather than tseslint.config(), which typescript-eslint 8 deprecated.
 export default defineConfig(
-  { ignores: ['dist', 'node_modules', 'public/data'] },
+  // `.claude/worktrees` holds agent worktrees: full checkouts of this repo, each with its
+  // own eslint.config.js and tsconfig.json. ESLint does not read .gitignore, so without
+  // this entry `eslint .` walks into them, typescript-eslint sees two candidate tsconfig
+  // roots and fails EVERY file with a parsing error — which also zeroes the Math.random
+  // guard in tests/no-math-random.test.mjs. Keep it this narrow: the rest of `.claude`
+  // stays linted, and a worktree's own checkout is linted from inside that worktree.
+  { ignores: ['dist', 'node_modules', 'public/data', '.claude/worktrees'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   // ---------------------------------------------------------------------------

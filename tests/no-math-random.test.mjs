@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest'
-import { readFileSync, readdirSync, statSync } from 'node:fs'
+import {
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -132,6 +139,43 @@ describe('Math.random is absent from the randomness-critical source', () => {
       unguarded,
       'Math.random guard is not enforced for these files',
     ).toEqual([])
+  })
+
+  // An agent worktree is a second checkout of this repo under .claude/worktrees, with its
+  // own eslint.config.js. ESLint does not read .gitignore, so `eslint .` used to walk into
+  // it; typescript-eslint then saw two candidate tsconfig roots and failed EVERY file with
+  // a parsing error, which reported 0/5 hits above for the whole repo. CI never has a
+  // worktree, so only this probe keeps the `.claude/worktrees` ignore from quietly going.
+  it('still lints the repo while an agent worktree exists', async () => {
+    const probe = join(
+      ROOT,
+      '.claude',
+      'worktrees',
+      `lint-probe-${process.pid}`,
+    )
+    mkdirSync(probe, { recursive: true })
+    try {
+      writeFileSync(
+        join(probe, 'eslint.config.js'),
+        "import tseslint from 'typescript-eslint'\nexport default [...tseslint.configs.recommended]\n",
+      )
+      writeFileSync(join(probe, 'tsconfig.json'), '{}\n')
+      writeFileSync(join(probe, 'probe.ts'), 'export const probe = 1\n')
+
+      const { ESLint } = await import('eslint')
+      const results = await new ESLint({ cwd: ROOT }).lintFiles(['.'])
+
+      expect(
+        results.map((r) => r.filePath).filter((f) => f.startsWith(probe)),
+        'ESLint walked into an agent worktree',
+      ).toEqual([])
+      const fatal = results
+        .filter((r) => r.messages.some((m) => m.fatal))
+        .map((r) => rel(r.filePath))
+      expect(fatal, 'files that failed to parse').toEqual([])
+    } finally {
+      rmSync(probe, { recursive: true, force: true })
+    }
   })
 
   it.each(SCANNED)('finds no Math.random under %s/', (dirName) => {
